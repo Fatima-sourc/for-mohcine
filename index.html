@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>For Mohcine</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #ff4d6d, #1a001a);
+  color: white;
+  overflow-x: hidden;
+}
+
+.hidden { display: none; }
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+}
+
+input {
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  width: 220px;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  padding: 25px;
+  border-radius: 25px;
+  margin: 25px 0;
+}
+
+pre {
+  background: rgba(0,0,0,0.3);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.heart {
+  position: fixed;
+  bottom: 0;
+  font-size: 22px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+  <h2>🔐 هذه التجربة لك وحدك</h2>
+  <input id="pass" type="password" placeholder="كلمة السر">
+  <button onclick="checkPass()">دخول</button>
+</div>
+
+<div id="site" class="hidden">
+  <div class="container">
+
+    <div id="level1" class="card">
+      <h1 id="typing"></h1>
+      <p>
+        Mohcine…<br>
+        هذه ليست صفحة عادية،<br>
+        هذه تجربة بُنيت بقلب صادق 💖
+      </p>
+      <button onclick="next(2)">التالي</button>
+    </div>
+
+    <div id="level2" class="card hidden">
+      <h2>⏳ منذ أن اخترتك</h2>
+      <p id="counter"></p>
+
+      <h2>🌍 أحبك بكل اللغات</h2>
+      <p id="loveLang">أحبك ❤️</p>
+      <button onclick="changeLove()">غيّر</button><br><br>
+
+      <button onclick="next(3)">التالي</button>
+    </div>
+
+    <div id="level3" class="card hidden">
+      <h2>🔐 رسالة مشفّرة</h2>
+      <p id="secret">SSBsb3ZlIHlvdSBtb3JlIHRoYW4gY29kZQ==</p>
+      <button onclick="decode()">فك التشفير</button>
+
+      <h2>💻 كود من القلب</h2>
+      <pre>
+while (mohcine.exists()):
+    fatima_heart.choose(mohcine)
+
+if life.is_hard:
+    hug(mohcine)
+      </pre>
+
+      <button onclick="next(4)">التالي</button>
+    </div>
+
+    <div id="level4" class="card hidden">
+      <h1>Mohcine ❤️</h1>
+      <p>
+        أنا اخترتك دون شروط،<br>
+        ودون تردد…<br><br>
+        هذه التجربة لك وحدك ✨
+      </p>
+
+      <button onclick="final()">الرسالة الأخيرة</button>
+
+      <p style="margin-top:40px">
+        — فاطمة الزهراء 💻❤️
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function checkPass() {
+  if (pass.value === "mohcine") {
+    login.style.display = "none";
+    site.classList.remove("hidden");
+    typeText();
+    hearts();
+  } else {
+    alert("كلمة السر غير صحيحة");
+  }
+}
+
+const text = "❤️ مرحباً Mohcine ❤️";
+let i = 0;
+function typeText() {
+  if (i < text.length) {
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 90);
+  }
+}
+
+function next(n){
+  document.getElementById("level"+(n-1)).classList.add("hidden");
+  document.getElementById("level"+n).classList.remove("hidden");
+}
+
+const startDate = new Date("2024-01-01");
+setInterval(()=>{
+  const d = Math.floor((new Date()-startDate)/(1000*60*60*24));
+  counter.innerText = d + " يوم حب 💖";
+},1000);
+
+const loves=["أحبك ❤️","Je t'aime 💕","I love you 💖","Te amo 💘"];
+let l=0;
+function changeLove(){
+  l=(l+1)%loves.length;
+  loveLang.innerText=loves[l];
+}
+
+function decode(){
+  secret.innerText = atob(secret.innerText);
+}
+
+function final(){
+  alert("Mohcine ❤️\n\nهذا القلب اختارك دون سبب…\n— فاطمة الزهراء 💖");
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+}
+</script>
+
+</body>
+</html>
